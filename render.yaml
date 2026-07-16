@@ -16,14 +16,10 @@ services:
     runtime: docker
     dockerfilePath: ./Dockerfile.render
     dockerContext: .
-    plan: free  # Change to 'starter' or 'standard' for production
+    plan: free
     healthCheckPath: /
     envVars:
       - key: PORT
         value: 10000
       - key: PYTHONUNBUFFERED
         value: "1"
-    disk:
-      name: prism-data
-      mountPath: /var/lib/prism
-      sizeGB: 1  # Adjust as needed
